@@ -22,6 +22,7 @@
         layout: templates.Layout,
         formHelper: FormWithCSRF,
         govukButton: GovukButton,
+        govukNotificationBanner: GovukNotificationBanner,
         govukRadios: GovukRadios,
         govukErrorSummary: GovukErrorSummary
 )
@@ -35,6 +36,18 @@
     }
 
     @request.flash.get("lockWarning").map { name =>
+      @govukNotificationBanner(
+        NotificationBanner(
+          content = HtmlContent(s"""<p class="govuk-notification-banner__heading">
+                                   |  ${messages("dashboard.lock.warning", name)}
+                                   |  <a href="" onclick="location.reload(); return false;">${messages("dashboard.lock.hide")}</a>.
+                                   |</p>""".stripMargin),
+          title = Text(messages("dashboard.lock.title")),
+          titleId = Some("govuk-lock-banner-title"),
+          classes = "govuk-notification-banner--important"
+        )
+      )
+
       <div class="govuk-notification-banner govuk-notification-banner--important"
            role="region"
            aria-labelledby="govuk-notification-banner-title"
