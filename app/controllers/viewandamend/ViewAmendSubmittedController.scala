@@ -177,7 +177,7 @@ class ViewAmendSubmittedController @Inject() (
             val isChanged: Boolean = externalUserAnswers.data != dr.userAnswers.data
             Ok(renderView(dr.sessionData, dr.userAnswers, isAmend = true, isChanged = isChanged))
           case Left(_)                    =>
-            InternalServerError("Unable to fetch external user answers")
+            InternalServerError
         }
     }
 
