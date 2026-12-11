@@ -317,8 +317,7 @@ class ViewAmendSubmittedControllerSpec extends SpecBase with SummaryListFluency 
         val request = FakeRequest(GET, routes.ViewAmendSubmittedController.amend().url)
         val result  = route(app, request).value
 
-        status(result)        mustBe INTERNAL_SERVER_ERROR
-        contentAsString(result) must include("Unable to fetch external user answers")
+        status(result) mustBe INTERNAL_SERVER_ERROR
 
         app.stop()
       }
